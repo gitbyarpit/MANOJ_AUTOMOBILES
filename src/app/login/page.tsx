@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -58,12 +59,12 @@ export default function LoginPage() {
   }
 
   const inputClass =
-    "w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100";
+    "w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-base font-medium text-slate-900 placeholder:text-slate-400 placeholder:font-normal outline-none transition-all duration-200 focus:border-orange-500 focus:ring-4 focus:ring-orange-100";
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-10">
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg sm:p-10">
-        <Link href="/" className="text-sm font-semibold text-orange-600">
+        <Link href="/" className="text-sm font-semibold text-orange-600 hover:text-orange-700">
           ← Manoj Automobiles
         </Link>
 
@@ -77,7 +78,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-5">
           <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
+            <label className="mb-2 block text-sm font-semibold text-slate-700">
               Mobile Number
             </label>
 
@@ -95,7 +96,7 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
+            <label className="mb-2 block text-sm font-semibold text-slate-700">
               Password
             </label>
 
@@ -120,7 +121,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-orange-600 py-3 font-semibold text-white hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-xl bg-orange-600 py-3.5 font-semibold text-white transition-colors hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Logging in..." : "Login"}
           </button>
@@ -128,7 +129,7 @@ export default function LoginPage() {
 
         <p className="mt-6 text-center text-sm text-slate-600">
           Don't have an account?{" "}
-          <Link href="/register" className="font-semibold text-orange-600">
+          <Link href="/register" className="font-semibold text-orange-600 hover:text-orange-700">
             Register
           </Link>
         </p>
