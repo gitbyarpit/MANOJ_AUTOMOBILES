@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { getSession } from "@/lib/auth";
 import LogoutButton from "../components/LogoutButton";
@@ -103,10 +102,11 @@ export default async function Home() {
             <Link
               key={category}
               href={
-                session?.role === "MECHANIC" ||
                 session?.role === "ADMIN"
-                  ? `/mechanic/products?category=${encodeURIComponent(category)}`
-                  : "/login"
+                  ? `/admin/catalogue?category=${encodeURIComponent(category)}`
+                  : session?.role === "MECHANIC"
+                    ? `/mechanic/products?category=${encodeURIComponent(category)}`
+                    : "/login"
               }
               className="rounded-xl border border-slate-200 bg-white p-8 text-center font-semibold text-slate-800 shadow-sm transition hover:-translate-y-1 hover:border-orange-400 hover:shadow-lg"
             >
