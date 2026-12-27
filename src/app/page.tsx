@@ -54,10 +54,7 @@ export default async function Home() {
             </>
           ) : (
             <>
-              <Link href="/" className="hover:text-orange-400">
-                Home
-              </Link>
-
+              
               <Link href="/login" className="hover:text-orange-400">
                 Login
               </Link>
@@ -93,14 +90,6 @@ export default async function Home() {
         {session?.role === "MECHANIC" ? (
           <HomeProductSearch />
         ) : (
-          <div className="mt-10">
-            <Link
-              href="/login"
-              className="inline-block rounded-lg bg-orange-500 px-8 py-3 font-semibold text-white hover:bg-orange-600"
-            >
-              Login to Browse Products
-            </Link>
-          </div>
         )}
       </section>
 
