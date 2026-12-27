@@ -18,7 +18,7 @@ type Product = {
 
 type Props = {
   initialProducts: Product[];
-  backHref: string;
+  isCategoryFiltered: boolean;
 };
 
 const emptyForm = {
@@ -34,7 +34,7 @@ const emptyForm = {
 
 export default function AdminCatalogueClient({
   initialProducts,
-  backHref,
+  isCategoryFiltered,
 }: Props) {
   const [products, setProducts] = useState(initialProducts);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -190,7 +190,6 @@ export default function AdminCatalogueClient({
 
   return (
     <main className="min-h-screen bg-slate-50">
-      {/* Navbar */}
       <nav className="bg-slate-950 px-6 py-5 text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <h1 className="text-xl font-bold">
@@ -200,15 +199,14 @@ export default function AdminCatalogueClient({
       </nav>
 
       <div className="mx-auto max-w-7xl px-6 py-10">
-        {/* Back Button */}
+        {/* Conditional Back Button */}
         <Link
-          href={backHref}
+          href={isCategoryFiltered ? "/" : "/admin/dashboard"}
           className="text-sm font-semibold text-orange-600 hover:underline"
         >
-          ← Back
+          {isCategoryFiltered ? "← Back" : "← Back to Dashboard"}
         </Link>
 
-        {/* Page Heading */}
         <div className="mt-6">
           <h2 className="text-3xl font-bold text-slate-900">
             Product Catalogue
@@ -219,14 +217,12 @@ export default function AdminCatalogueClient({
           </p>
         </div>
 
-        {/* Message */}
         {message && (
           <div className="mt-6 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700">
             {message}
           </div>
         )}
 
-        {/* Edit Product Form */}
         {editingId !== null && (
           <form
             onSubmit={handleSubmit}
@@ -374,7 +370,6 @@ export default function AdminCatalogueClient({
           </form>
         )}
 
-        {/* Product Cards */}
         {products.length === 0 ? (
           <div className="mt-10 rounded-xl border border-slate-200 bg-white p-10 text-center">
             <h3 className="text-lg font-semibold text-slate-800">
