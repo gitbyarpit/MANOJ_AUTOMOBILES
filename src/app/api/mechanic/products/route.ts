@@ -1,4 +1,3 @@
-
 import { NextResponse } from "next/server";
 import { db } from "@/prisma/db";
 import { getSession } from "@/lib/auth";
@@ -14,9 +13,10 @@ export async function GET() {
       );
     }
 
-    if (session.role !== "MECHANIC") {
+    // Allow both ADMIN and MECHANIC to browse products
+    if (!["ADMIN", "MECHANIC"].includes(session.role)) {
       return NextResponse.json(
-        { success: false, message: "Mechanic access required." },
+        { success: false, message: "Access denied." },
         { status: 403 }
       );
     }
@@ -36,7 +36,7 @@ export async function GET() {
       products: formattedProducts,
     });
   } catch (error) {
-    console.error("Mechanic products API error:", error);
+    console.error("Products API error:", error);
 
     return NextResponse.json(
       { success: false, message: "Unable to fetch products." },
