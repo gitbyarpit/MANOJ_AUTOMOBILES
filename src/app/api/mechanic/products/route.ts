@@ -13,10 +13,9 @@ export async function GET() {
       );
     }
 
-    // Allow both ADMIN and MECHANIC to browse products
-    if (!["ADMIN", "MECHANIC"].includes(session.role)) {
+    if (session.role !== "MECHANIC") {
       return NextResponse.json(
-        { success: false, message: "Access denied." },
+        { success: false, message: "Mechanic access required." },
         { status: 403 }
       );
     }
@@ -36,7 +35,7 @@ export async function GET() {
       products: formattedProducts,
     });
   } catch (error) {
-    console.error("Products API error:", error);
+    console.error("Mechanic products API error:", error);
 
     return NextResponse.json(
       { success: false, message: "Unable to fetch products." },
