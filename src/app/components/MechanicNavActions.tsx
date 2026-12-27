@@ -40,11 +40,8 @@ export default function MechanicNavActions({
 
   return (
     <>
-      <Link href="/" className="hover:text-orange-400">
-        Home
-      </Link>
       <Link href="/mechanic/products" className="hover:text-orange-400">
-  Catalogue
+  View Catalogue
 </Link>
       <Link href="/mechanic/orders" className="hover:text-orange-400">
         My Orders
