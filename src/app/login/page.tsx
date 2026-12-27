@@ -40,7 +40,7 @@ export default function LoginPage() {
       }
 
       if (data.user?.role === "ADMIN") {
-        window.location.assign("/admin/dashboard");
+        window.location.assign("/");
         return;
       }
 
