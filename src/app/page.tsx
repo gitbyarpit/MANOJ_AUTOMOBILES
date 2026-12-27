@@ -43,15 +43,11 @@ export default async function Home() {
             <MechanicNavActions cartKey={`manoj-cart-${session.userId}`} />
           ) : session?.role === "ADMIN" ? (
             <>
-              <Link href="/" className="hover:text-orange-400">
-                Home
-              </Link>
-
               <Link
                 href="/admin/dashboard"
                 className="hover:text-orange-400"
               >
-                Admin Dashboard
+                Dashboard
               </Link>
 
               <LogoutButton />
