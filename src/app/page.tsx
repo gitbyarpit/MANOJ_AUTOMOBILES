@@ -45,7 +45,7 @@ export default async function Home() {
           ) : session?.role === "ADMIN" ? (
             <>
               <Link
-                href="/"
+                href="/admin/dashboard"
                 className="hover:text-orange-400"
               >
                 My Dashboard
