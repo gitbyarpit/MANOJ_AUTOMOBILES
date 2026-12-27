@@ -1,0 +1,89 @@
+
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+enum Role {
+  MECHANIC
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  REVIEWING
+  BILL_SENT
+  ACCEPTED
+  REJECTED
+  CANCELLED
+  PAID
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String?  @unique
+  phone        String   @unique
+  passwordHash String
+  address      String?
+  role         Role     @default(MECHANIC)
+  orders       Order[]
+  createdAt    DateTime @default(now()) @onCreate(now())
+  updatedAt    temporal.UpdatedAt
+}
+
+model Product {
+  id           Int         @id @default(autoincrement())
+  name         String
+  category     String      @default("General")
+  brand        String?
+  partNumber   String?
+  description  String?
+  price        Decimal
+  imageUrl     String?
+  isReturnable Boolean     @default(true)
+  isActive     Boolean     @default(true)
+  orderItems   OrderItem[]
+  createdAt    DateTime    @default(now()) @onCreate(now())
+  updatedAt    temporal.UpdatedAt
+}
+
+model Order {
+  id               Int         @id @default(autoincrement())
+  mechanicId       Int
+  deliveryName    String?
+  deliveryPhone   String?
+  deliveryAddress String?
+  mechanic         User        @relation(fields: [mechanicId], references: [id])
+  status           OrderStatus @default(PENDING)
+  deliveryCharge Decimal @default(200)
+  provisionalTotal Decimal
+  finalTotal       Decimal?
+  billSentAt       DateTime?
+  items            OrderItem[]
+  createdAt        DateTime    @default(now()) @onCreate(now())
+  updatedAt        temporal.UpdatedAt
+  paymentReference String?
+  paidAt           DateTime?
+  
+}
+
+model OrderItem {
+  id             Int      @id @default(autoincrement())
+  orderId        Int
+  order          Order    @relation(fields: [orderId], references: [id])
+  productId      Int
+  product        Product  @relation(fields: [productId], references: [id])
+  productName    String
+  brand          String?
+  partNumber     String?
+  unitPrice      Decimal
+  quantity       Int
+  subtotal       Decimal
+  finalQuantity  Int?
+  finalUnitPrice Decimal?
+  finalSubtotal  Decimal?
+  createdAt      DateTime @default(now()) @onCreate(now())
+}
