@@ -42,7 +42,7 @@ export default async function AdminCataloguePage({
   return (
   <AdminCatalogueClient
     initialProducts={products}
-    backHref={category ? "/" : "/admin/dashboard"}
+    isCategoryFiltered={Boolean(category)}
   />
 );
 }
