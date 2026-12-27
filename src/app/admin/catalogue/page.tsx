@@ -2,13 +2,30 @@ import { requireAdmin } from "@/lib/require-auth";
 import { db } from "@/prisma/db";
 import AdminCatalogueClient from "./AdminCatalogueClient";
 
-export default async function AdminCataloguePage() {
+interface AdminCataloguePageProps {
+  searchParams: Promise<{
+    category?: string;
+  }>;
+}
+
+export default async function AdminCataloguePage({
+  searchParams,
+}: AdminCataloguePageProps) {
   await requireAdmin();
+
+  const { category } = await searchParams;
 
   const allProducts = await db.orm.public.Product.where({}).all();
 
   const products = allProducts
-    .filter((product) => product.isActive)
+    .filter((product) => {
+      const isActive = product.isActive;
+
+      const matchesCategory =
+        !category || product.category === category;
+
+      return isActive && matchesCategory;
+    })
     .sort((a, b) => a.name.localeCompare(b.name))
     .map((product) => ({
       id: product.id,
