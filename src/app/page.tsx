@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { getSession } from "@/lib/auth";
 import LogoutButton from "../components/LogoutButton";
@@ -54,7 +55,6 @@ export default async function Home() {
             </>
           ) : (
             <>
-              
               <Link href="/login" className="hover:text-orange-400">
                 Login
               </Link>
@@ -87,10 +87,7 @@ export default async function Home() {
           from Manoj Automobiles.
         </p>
 
-        {session?.role === "MECHANIC" ? (
-          <HomeProductSearch />
-        ) : (
-        )}
+        {session?.role === "MECHANIC" && <HomeProductSearch />}
       </section>
 
       {/* Categories */}
