@@ -39,5 +39,10 @@ export default async function AdminCataloguePage({
       isReturnable: product.isReturnable,
     }));
 
-  return <AdminCatalogueClient initialProducts={products} />;
+  return (
+  <AdminCatalogueClient
+    initialProducts={products}
+    backHref={category ? "/" : "/admin/dashboard"}
+  />
+);
 }
