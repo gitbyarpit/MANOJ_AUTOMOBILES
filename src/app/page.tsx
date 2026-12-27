@@ -50,7 +50,6 @@ export default async function Home() {
               >
                 My Dashboard
               </Link>
-
               <LogoutButton />
             </>
           ) : (
@@ -58,7 +57,6 @@ export default async function Home() {
               <Link href="/login" className="hover:text-orange-400">
                 Login
               </Link>
-
               <Link
                 href="/register"
                 className="rounded-lg bg-orange-500 px-5 py-2 font-semibold hover:bg-orange-600"
@@ -105,7 +103,8 @@ export default async function Home() {
             <Link
               key={category}
               href={
-                session?.role === "MECHANIC"
+                session?.role === "MECHANIC" ||
+                session?.role === "ADMIN"
                   ? `/mechanic/products?category=${encodeURIComponent(category)}`
                   : "/login"
               }
