@@ -45,7 +45,7 @@ export default function LoginPage() {
       }
 
       if (data.user?.role === "MECHANIC") {
-        window.location.assign("/mechanic/products");
+        window.location.assign("/");
         return;
       }
 
