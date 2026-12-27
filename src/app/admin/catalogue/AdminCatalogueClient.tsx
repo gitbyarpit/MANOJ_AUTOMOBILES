@@ -198,10 +198,10 @@ export default function AdminCatalogueClient({
 
       <div className="mx-auto max-w-7xl px-6 py-10">
         <Link
-          href="/admin/dashboard"
+          href="/"
           className="text-sm font-semibold text-orange-600 hover:underline"
         >
-          ← Back to Dashboard
+          ← Back
         </Link>
 
         <div className="mt-6">
